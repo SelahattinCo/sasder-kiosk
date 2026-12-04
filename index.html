@@ -2935,6 +2935,107 @@
     display: none !important;
   }
 
+
+  /* ========== KATILIMCI BİLGİ KARTLARI (skor, BKİ, bel çevresi, kavrama) ========== */
+  .pinfo { position: absolute; z-index: 5; }
+  .pinfo .stats-info-body h3 { margin-right: 5vh; }
+  .pinfo-you {
+    display: inline-block;
+    margin: 0 0 1.2vh;
+    padding: 0.6vh 1.4vh;
+    border-radius: 100px;
+    background: var(--accent-soft);
+    color: var(--ink);
+    font-size: 1.4vh;
+    font-weight: 600;
+  }
+  .pinfo .stats-info-table td { color: var(--ink-soft); }
+  .pinfo .stats-info-table tr.is-you td { background: var(--accent-soft); color: var(--ink); font-weight: 600; }
+  .pinfo .stats-info-table td.is-over { color: #B3261E; font-weight: 600; }
+  .pinfo .stats-info-table .pts { white-space: nowrap; font-weight: 600; color: var(--ink); }
+  .pinfo .stats-info-table .left { text-align: left; }
+  .pinfo-disclaimer {
+    margin-top: 2vh;
+    padding: 1.2vh 1.6vh;
+    border-left: 3px solid var(--accent);
+    background: var(--cream);
+    border-radius: 6px;
+    font-size: 1.35vh;
+    line-height: 1.5;
+    color: var(--ink-soft);
+  }
+  .pinfo-refs {
+    margin: 0;
+    padding-left: 2.2vh;
+  }
+  .pinfo .stats-info-body .pinfo-refs li {
+    font-size: 1.1vh;
+    line-height: 1.45;
+    color: var(--ink-lighter);
+  }
+  .pinfo .stats-info-body .pinfo-refs li + li { margin-top: 0.5vh; }
+
+  .info-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8vh;
+    padding: 0.8vh 1.6vh;
+    border: 1px solid var(--line);
+    border-radius: 100px;
+    background: var(--cream-light);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 1.3vh;
+    font-weight: 500;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .info-link .i {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2vh;
+    height: 2vh;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 1.3vh;
+    line-height: 1;
+  }
+  .q-info { margin-top: 1.4vh; }
+
+  .score-note {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.6vh;
+    margin-top: 0.9vh;
+    max-width: 88%;
+    opacity: 0;
+    flex-shrink: 0;
+  }
+  .score-note-text {
+    font-size: 1.2vh;
+    line-height: 1.4;
+    color: var(--ink-lighter);
+  }
+  .info-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6vh;
+    margin-top: 0.8vh;
+  }
+  .info-links .info-link { font-size: 1.2vh; padding: 0.7vh 1.3vh; }
+  #scene-score.active .score-note { animation: fadeUp 0.8s 1.65s ease forwards; }
+  /* Bilgi butonlarına yer açmak için dikey kiosk'ta skor halkası biraz küçültüldü */
+  @media (orientation: portrait) {
+    .score-eyebrow { margin-bottom: 1vh; }
+    .score-display { width: 24.5vh; height: 24.5vh; margin-bottom: 1.5vh; }
+    .score-num-value { font-size: 8.8vh; }
+    .score-disclaimer { margin-bottom: 0.6vh; }
+  }
 </style>
 </head>
 <body>
@@ -3177,6 +3278,7 @@
       </div>
       <div class="q-num" data-i18n="q_waist_num">Soru 05</div>
       <h2 class="q-text"><span data-i18n="q_waist_text">Bel çevren</span><br><em data-i18n="q_waist_emphasis">kaç santimetre?</em></h2>
+      <button type="button" class="info-link q-info" onclick="openInfo('waist')"><span class="i">i</span><span data-i18n="info_btn_waist">Bel çevresi kriterleri</span></button>
     </div>
     <div class="stepper-wrap">
       <div class="stepper">
@@ -3331,6 +3433,7 @@
         <li data-i18n="q_grip_step3">İki kez dene, ekranda gördüğün yüksek değeri aşağıya gir.</li>
       </ol>
       <div class="grip-note" data-i18n="q_grip_note">Elinde ya da bileğinde ağrı varsa ölçüm yapma, “Ölçemedim”e dokun.</div>
+      <button type="button" class="info-link q-info" onclick="openInfo('grip')"><span class="i">i</span><span data-i18n="info_btn_grip">Kavrama gücü tablosu</span></button>
     </div>
     <div class="stepper-wrap">
       <div class="stepper">
@@ -3463,9 +3566,18 @@
       </div>
       <h2 class="score-headline" id="score-headline">Vücudunun sesini<br><em>duymaya başlamışsın.</em></h2>
       <p class="score-desc" id="score-desc">Vücudunla tam uyum için keşfedeceğin alanlar var.</p>
+      <div class="score-note">
+        <button type="button" class="info-link" onclick="openInfo('score')"><span class="i">i</span><span data-i18n="info_btn_score">Skorum ne demek?</span></button>
+        <div class="score-note-text" data-i18n="score_note">Bu skor farkındalık amaçlıdır; resmi bir tıbbi ölçek değildir ve tanı koymaz.</div>
+      </div>
       <div class="score-disclaimer">
         <div class="score-disclaimer-label" data-i18n="score_info_label">Bilgilendirme</div>
         <div class="score-disclaimer-text">Beden kitle indeksi (BKİ) 25 kg/m² ve üzerinde olan bireylerin sağlık yönetimi için bir sağlık profesyoneli ile görüşmeleri önerilir.</div>
+        <div class="info-links">
+          <button type="button" class="info-link" onclick="openInfo('bmi')"><span class="i">i</span><span data-i18n="info_btn_bmi">BKİ'm neyi ifade ediyor?</span></button>
+          <button type="button" class="info-link" onclick="openInfo('waist')"><span class="i">i</span><span data-i18n="info_btn_waist">Bel çevresi kriterleri</span></button>
+          <button type="button" class="info-link" onclick="openInfo('grip')"><span class="i">i</span><span data-i18n="info_btn_grip">Kavrama gücü tablosu</span></button>
+        </div>
       </div>
     </div>
     <!-- Button moved outside score-body to prevent overlap -->
@@ -3780,6 +3892,15 @@
     </div>
   </div>
 
+  <div class="stats-info pinfo" id="pinfo" onclick="if (event.target === this) closeInfo()" aria-hidden="true">
+    <div class="stats-info-card" role="dialog" aria-modal="true">
+      <button type="button" class="close-btn stats-info-close" onclick="closeInfo()" data-i18n-aria="info_close" aria-label="Kapat">
+        <svg viewBox="0 0 20 20"><line x1="6" y1="6" x2="14" y2="14"/><line x1="14" y1="6" x2="6" y2="14"/></svg>
+      </button>
+      <div class="stats-info-body" id="pinfo-body"></div>
+    </div>
+  </div>
+
   <div class="footer-mark">
     <div class="footer-disclaimer" data-i18n="footer_disclaimer">Burada yer alan bilgiler hekim tavsiyesi yerine geçmez, obezite ile ilgili merak ettikleriniz için hekiminize danışınız.</div>
     <div class="footer-sponsor">
@@ -3973,6 +4094,60 @@
       welcome_title: 'Sana <em>dokuz soru</em><br>soracağım.',
       calc_text: 'Cevapların okunuyor...',
       score_eyebrow: 'Skorun',
+      // ---- katılımcı bilgi kartları
+      info_close: 'Kapat',
+      info_sources: 'Kaynaklar',
+      info_you: 'Senin değerin',
+      info_btn_score: 'Skorum ne demek?',
+      info_btn_bmi: 'BKİ’m neyi ifade ediyor?',
+      info_btn_waist: 'Bel çevresi kriterleri',
+      info_btn_grip: 'Kavrama gücü tablosu',
+      score_note: 'Bu skor farkındalık amaçlıdır; resmi bir tıbbi ölçek değildir ve tanı koymaz.',
+      info_score_title: 'Skorun <em>nasıl hesaplanır?</em>',
+      info_score_intro: 'Skor, beş alandaki cevaplarından hesaplanır: su, uyku, el kavrama gücü, sebze-meyve tüketimi ve beden kitle indeksi (BKİ). Her alan en fazla 6 puan alır.',
+      info_score_area: 'Alan',
+      info_score_answer: 'Cevabın',
+      info_score_points: 'Puan',
+      info_area_su: 'Su',
+      info_area_uyku: 'Uyku',
+      info_area_kavrama: 'Kavrama gücü',
+      info_area_beslenme: 'Sebze-meyve',
+      info_area_bmi: 'BKİ',
+      info_grip_none: 'Ölçülmedi (nötr puan)',
+      info_score_read_h: 'Skor nasıl okunur?',
+      info_score_read: 'Beş alanın toplamı (en az 9, en çok 30 puan) 5 ile 9 arasında bir skora çevrilir. Skor 10 üzerinden gösterilir ama hesap gereği <strong>en düşük 5, en yüksek 9</strong> çıkar: 5 bütün alanlarda en düşük, 9 bütün alanlarda en iyi cevaba karşılık gelir.',
+      info_band_low: '<strong>5 – 5,5:</strong> Geliştirmeye açık birkaç alanın var.',
+      info_band_mid: '<strong>6 – 7,5:</strong> Dengeye yakınsın; birkaç küçük alışkanlık değişikliği fark yaratır.',
+      info_band_high: '<strong>8 – 9:</strong> Alışkanlıkların önerilerle büyük ölçüde uyumlu.',
+      info_score_disclaimer: '<strong>Önemli:</strong> Bu skor, Albert Health tarafından farkındalık amacıyla hazırlanmış basit bir puanlamadır. Bilimsel olarak doğrulanmış resmi bir ölçek değildir, hastalık riskini hesaplamaz ve tanı koymaz. Puanlamada kullanılan alanlar aşağıdaki önerilere dayanır. Sağlığınla ilgili kararlar için hekimine danış.',
+      info_bmi_title: 'BKİ’n <em>neyi ifade ediyor?</em>',
+      info_bmi_intro: 'Beden kitle indeksi (BKİ), kilonun boyun karesine bölünmesiyle hesaplanır (kg/m²). Yetişkinlerde kilo durumunu sınıflamak için kullanılan en yaygın ve en basit ölçüttür.',
+      info_bmi_cat: 'Sınıf',
+      info_bmi_range: 'BKİ (kg/m²)',
+      info_bmi_under: 'Zayıf',
+      info_bmi_normal: 'Normal',
+      info_bmi_over: 'Kilo fazlalığı',
+      info_bmi_ob1: 'Obezite – evre 1',
+      info_bmi_ob2: 'Obezite – evre 2',
+      info_bmi_ob3: 'Obezite – evre 3',
+      info_bmi_limits_h: 'Bilmen gerekenler',
+      info_bmi_limits: '<li>BKİ yağ ile kas kütlesini ayırt etmez; kas kütlesi yüksek kişilerde olduğundan yüksek çıkabilir.</li><li>İleri yaşta boy kısaldığı için BKİ olduğundan yüksek bulunabilir.</li><li>Bu yüzden bel çevresiyle birlikte değerlendirilmesi önerilir.</li><li>BKİ’n 25 kg/m² ve üzerindeyse bir sağlık profesyoneliyle görüşmen önerilir.</li>',
+      info_waist_title: 'Bel çevresi <em>kriterleri</em>',
+      info_waist_intro: 'Bel çevresi, karın bölgesindeki (visseral) yağlanmayı gösterir ve kalp-damar hastalığı riskini BKİ’den daha duyarlı yansıtır. Eşik değerler topluma göre farklıdır.',
+      info_waist_crit: 'Kriter',
+      info_waist_women: 'Kadın',
+      info_waist_men: 'Erkek',
+      info_waist_tr: 'Türkiye (TEMD)',
+      info_waist_us: 'ABD (NIH/NHLBI)',
+      info_waist_eu: 'Avrupa (IDF)',
+      info_waist_table_note: 'Bu değerlerin üzerindeki bel çevresi, karın bölgesinde yağlanmayı (abdominal obezite) gösterir.',
+      info_waist_how_h: 'Nasıl ölçülür?',
+      info_waist_how: '<li>Mezura, kalça kemiklerinin üst kenarı hizasından, yere paralel olarak geçirilir.</li><li>Mezura çok sıkılmaz; ölçüm sırasında derin nefes alınmaz.</li><li>BKİ 35 kg/m²’nin üzerindeyse bel çevresinin ek tanısal değeri yoktur.</li>',
+      info_grip_title: 'El kavrama gücü <em>değerleri</em>',
+      info_grip_intro: 'El kavrama gücü, genel kas gücünün pratik bir göstergesidir. Düşük kavrama gücü, özellikle ileri yaşlarda kas kaybı (sarkopeni) için bir uyarı işaretidir.',
+      info_grip_table_h: 'Kioskta kullanılan değerler (kg)',
+      info_grip_source_h: 'Bu değerler nereden geliyor?',
+      info_grip_source: '<li><strong>60 yaş ve üzeri “düşük” sınırı</strong> (erkek 27 kg, kadın 16 kg), Avrupa Sarkopeni Çalışma Grubu’nun (EWGSOP2) düşük kas gücü eşiğidir.</li><li>Bu eşik, İngiltere’de yaklaşık 50.000 kişinin ölçümüne dayanan norm çalışmasından türetilmiştir. Aynı çalışmada genç yetişkinlikteki en yüksek ortalama erkekte 51,9 kg, kadında 31,4 kg’dır.</li><li><strong>Diğer yaş grupları için</strong> kioskta kullanılan sınırlar bu norm verilerine göre yaklaşık olarak belirlenmiştir; resmi kesme noktaları değildir.</li><li>Kaynak çalışmalarda ölçüm çoğunlukla oturarak yapılmıştır. Kioskta ayakta ölçüldüğü için sonuçlar biraz farklı olabilir.</li>',
       building_status1: 'Cevapların okunuyor',
       building_status2: 'Öncelikler belirleniyor',
       configuring_title: 'Albert sana göre<br><em>şekillendiriliyor</em>',
@@ -4216,6 +4391,60 @@
       welcome_title: 'I\'ll ask you <em>nine questions.</em>',
       calc_text: 'Reading your answers...',
       score_eyebrow: 'Your Score',
+      // ---- participant info cards
+      info_close: 'Close',
+      info_sources: 'Sources',
+      info_you: 'Your value',
+      info_btn_score: 'What does my score mean?',
+      info_btn_bmi: 'What does my BMI mean?',
+      info_btn_waist: 'Waist criteria',
+      info_btn_grip: 'Grip strength table',
+      score_note: 'For awareness only; not an official medical scale or a diagnosis.',
+      info_score_title: 'How is your <em>score calculated?</em>',
+      info_score_intro: 'Your score is based on your answers in five areas: water, sleep, grip strength, fruit and vegetable intake, and body mass index (BMI). Each area earns up to 6 points.',
+      info_score_area: 'Area',
+      info_score_answer: 'Your answer',
+      info_score_points: 'Points',
+      info_area_su: 'Water',
+      info_area_uyku: 'Sleep',
+      info_area_kavrama: 'Grip strength',
+      info_area_beslenme: 'Fruit & veg',
+      info_area_bmi: 'BMI',
+      info_grip_none: 'Not measured (neutral points)',
+      info_score_read_h: 'How to read it',
+      info_score_read: 'The total of the five areas (9 to 30 points) is converted to a score between 5 and 9. The score is shown out of 10, but by design it ranges <strong>from 5 to 9</strong>: 5 means the lowest answer in every area, 9 the best answer in every area.',
+      info_band_low: '<strong>5 – 5.5:</strong> You have several areas to improve.',
+      info_band_mid: '<strong>6 – 7.5:</strong> You are close to balance; a few small habit changes make a difference.',
+      info_band_high: '<strong>8 – 9:</strong> Your habits largely match the recommendations.',
+      info_score_disclaimer: '<strong>Important:</strong> This is a simple scoring made by Albert Health for awareness. It is not a scientifically validated official scale, does not calculate disease risk and does not diagnose. The areas it uses are based on the recommendations below. Talk to your doctor about decisions on your health.',
+      info_bmi_title: 'What does your <em>BMI mean?</em>',
+      info_bmi_intro: 'Body mass index (BMI) is your weight divided by the square of your height (kg/m²). It is the most common and simplest measure used to classify weight status in adults.',
+      info_bmi_cat: 'Class',
+      info_bmi_range: 'BMI (kg/m²)',
+      info_bmi_under: 'Underweight',
+      info_bmi_normal: 'Normal weight',
+      info_bmi_over: 'Pre-obesity (overweight)',
+      info_bmi_ob1: 'Obesity class I',
+      info_bmi_ob2: 'Obesity class II',
+      info_bmi_ob3: 'Obesity class III',
+      info_bmi_limits_h: 'Good to know',
+      info_bmi_limits: '<li>BMI does not tell fat from muscle; it can be high in people with a lot of muscle.</li><li>Height decreases with age, so BMI can read higher in older adults.</li><li>That is why it is best interpreted together with waist circumference.</li><li>If your BMI is 25 kg/m² or above, talking to a health professional is recommended.</li>',
+      info_waist_title: 'Waist circumference <em>criteria</em>',
+      info_waist_intro: 'Waist circumference reflects fat around the abdomen (visceral fat) and indicates cardiovascular risk more sensitively than BMI. Cut-off values differ between populations.',
+      info_waist_crit: 'Criterion',
+      info_waist_women: 'Women',
+      info_waist_men: 'Men',
+      info_waist_tr: 'Türkiye (TEMD)',
+      info_waist_us: 'USA (NIH/NHLBI)',
+      info_waist_eu: 'Europe (IDF)',
+      info_waist_table_note: 'A waist circumference above these values indicates abdominal obesity.',
+      info_waist_how_h: 'How to measure',
+      info_waist_how: '<li>Place the tape at the level of the top of the hip bones, parallel to the floor.</li><li>Do not pull the tape tight and do not take a deep breath while measuring.</li><li>If BMI is above 35 kg/m², waist circumference adds no diagnostic value.</li>',
+      info_grip_title: 'Grip strength <em>values</em>',
+      info_grip_intro: 'Grip strength is a practical indicator of overall muscle strength. Low grip strength, especially at older ages, is a warning sign of muscle loss (sarcopenia).',
+      info_grip_table_h: 'Values used by the kiosk (kg)',
+      info_grip_source_h: 'Where do these values come from?',
+      info_grip_source: '<li>The <strong>“low” limit for ages 60 and over</strong> (men 27 kg, women 16 kg) is the low muscle strength cut-off of the European Working Group on Sarcopenia (EWGSOP2).</li><li>This cut-off was derived from a normative study of about 50,000 people in Great Britain. In the same study, peak mean grip in young adulthood was 51.9 kg in men and 31.4 kg in women.</li><li><strong>For the other age groups</strong>, the kiosk’s limits were set approximately from these normative data; they are not official cut-offs.</li><li>The source studies mostly measured grip seated. The kiosk measures standing, so results may differ slightly.</li>',
       building_status1: 'Reading your answers',
       building_status2: 'Setting priorities',
       configuring_title: 'Albert is being shaped<br><em>just for you</em>',
@@ -4361,6 +4590,8 @@
       }
     });
 
+    refreshInfo();
+
     // Update all data-i18n-aria elements (aria-label translations)
     document.querySelectorAll('[data-i18n-aria]').forEach(el => {
       const key = el.getAttribute('data-i18n-aria');
@@ -4400,7 +4631,171 @@
     if (scoreAnimInterval) { clearInterval(scoreAnimInterval); scoreAnimInterval = null; }
   }
 
+
+  // ---- KATILIMCI BİLGİ KARTLARI: skor, BKİ, bel çevresi, kavrama gücü (kaynaklarıyla)
+  const INFO_REFS = {
+    who_bmi: 'World Health Organization. Obesity: preventing and managing the global epidemic. Report of a WHO consultation. WHO Technical Report Series 894. Geneva: WHO; 2000.',
+    temd: 'Türkiye Endokrinoloji ve Metabolizma Derneği (TEMD). Obezite Tanı ve Tedavi Kılavuzu 2024, 11. baskı. Ankara: TEMD; 2024. ISBN 978-625-95378-0-1.',
+    nhlbi: 'National Heart, Lung, and Blood Institute. Clinical guidelines on the identification, evaluation, and treatment of overweight and obesity in adults: the evidence report. NIH Publication No. 98-4083. Bethesda (MD): NIH; 1998.',
+    idf: 'Alberti KGMM, Zimmet P, Shaw J. Metabolic syndrome – a new world-wide definition. A consensus statement from the International Diabetes Federation. Diabet Med. 2006;23(5):469–480.',
+    ewgsop2: 'Cruz-Jentoft AJ, Bahat G, Bauer J, et al. Sarcopenia: revised European consensus on definition and diagnosis. Age Ageing. 2019;48(1):16–31.',
+    dodds: 'Dodds RM, Syddall HE, Cooper R, et al. Grip strength across the life course: normative data from twelve British studies. PLoS One. 2014;9(12):e113637.',
+    efsa: 'EFSA Panel on Dietetic Products, Nutrition and Allergies (NDA). Scientific opinion on dietary reference values for water. EFSA J. 2010;8(3):1459.',
+    nsf: 'Hirshkowitz M, Whiton K, Albert SM, et al. National Sleep Foundation’s sleep time duration recommendations: methodology and results summary. Sleep Health. 2015;1(1):40–43.',
+    who_diet: 'World Health Organization. Healthy diet (fact sheet). Geneva: WHO; 2020.'
+  };
+  // Bel çevresi eşikleri (cm). TEMD 2024, Tablo 2; ABD: NHLBI 1998 (> işaretiyle); Avrupa: IDF 2006.
+  const WAIST_CRITERIA = [
+    { key: 'info_waist_tr', female: 90, male: 100, op: '≥', over: (v, t) => v >= t },
+    { key: 'info_waist_us', female: 88, male: 102, op: '>', over: (v, t) => v > t },
+    { key: 'info_waist_eu', female: 80, male: 94, op: '≥', over: (v, t) => v >= t }
+  ];
+  let infoKind = null;
+
+  function infoT(key) { return translations[currentLang][key]; }
+  function infoNum(v, digits) { return v.toFixed(digits).replace('.', currentLang === 'tr' ? ',' : '.'); }
+  function infoRefs(keys) {
+    return `<h4>${infoT('info_sources')}</h4><ol class="pinfo-refs">${keys.map(k => `<li>${INFO_REFS[k]}</li>`).join('')}</ol>`;
+  }
+  // Kişisel değerler yalnızca sonuç ekranında gösterilir (soru ekranlarında cevap henüz verilmemiş olabilir).
+  function infoPersonal() {
+    const active = document.querySelector('.scene.active');
+    return !!active && active.id === 'scene-score';
+  }
+
+  function infoScoreHtml() {
+    const a = state.answers;
+    const opt = { su: { 2: 'q_water_0_5', 4: 'q_water_6_10', 6: 'q_water_10plus' },
+                  uyku: { 2: 'q_sleep_less7', 6: 'q_sleep_7_9', 4: 'q_sleep_9plus' },
+                  beslenme: { 2: 'q_nutrition_rarely', 4: 'q_nutrition_sometimes', 6: 'q_nutrition_always' } };
+    const gripLevel = { 2: 'grip_info_low', 4: 'grip_info_mid', 6: 'grip_info_good' };
+    const gripAnswer = state.gripKg == null ? infoT('info_grip_none')
+      : state.gripKg + ' kg · ' + (infoT(gripLevel[a.kavrama]) || '').toLocaleLowerCase(currentLang);
+    const bmiAnswer = Number.isFinite(state.bmi) ? infoNum(state.bmi, 1) + ' kg/m² · ' + infoT(infoBmiKey(state.bmi)) : '–';
+    const rows = [
+      ['info_area_su', a.su ? infoT(opt.su[a.su]) : '–', a.su],
+      ['info_area_uyku', a.uyku ? infoT(opt.uyku[a.uyku]) : '–', a.uyku],
+      ['info_area_kavrama', gripAnswer, a.kavrama],
+      ['info_area_beslenme', a.beslenme ? infoT(opt.beslenme[a.beslenme]) : '–', a.beslenme],
+      ['info_area_bmi', bmiAnswer, state.bmiScore]
+    ];
+    const s = state.scoreOutOf10;
+    const band = s < 6 ? 'low' : s < 8 ? 'mid' : 'high';
+    const showYou = infoPersonal() && Number.isFinite(s) && s > 0;
+    const table = showYou ? `<table class="stats-info-table">
+        <thead><tr><th>${infoT('info_score_area')}</th><th class="left">${infoT('info_score_answer')}</th><th>${infoT('info_score_points')}</th></tr></thead>
+        <tbody>${rows.map(r => `<tr><td>${infoT(r[0])}</td><td class="left">${r[1]}</td><td class="pts">${r[2] || '–'} / 6</td></tr>`).join('')}</tbody>
+      </table>` : '';
+    return `<h3>${infoT('info_score_title')}</h3>
+      ${showYou ? `<div class="pinfo-you">${infoT('score_eyebrow')}: ${infoNum(s, s % 1 ? 1 : 0)} / 10</div>` : ''}
+      <p>${infoT('info_score_intro')}</p>
+      ${table}
+      <h4>${infoT('info_score_read_h')}</h4>
+      <p>${infoT('info_score_read')}</p>
+      <table class="stats-info-table"><tbody>
+        ${['low', 'mid', 'high'].map(b => `<tr class="${showYou && b === band ? 'is-you' : ''}"><td class="left" style="font-weight:400">${infoT('info_band_' + b)}</td></tr>`).join('')}
+      </tbody></table>
+      <div class="pinfo-disclaimer">${infoT('info_score_disclaimer')}</div>
+      ${infoRefs(['who_bmi', 'temd', 'efsa', 'nsf', 'who_diet', 'ewgsop2'])}`;
+  }
+
+  function infoBmiKey(b) {
+    return b < 18.5 ? 'info_bmi_under' : b < 25 ? 'info_bmi_normal' : b < 30 ? 'info_bmi_over'
+      : b < 35 ? 'info_bmi_ob1' : b < 40 ? 'info_bmi_ob2' : 'info_bmi_ob3';
+  }
+
+  function infoBmiHtml() {
+    const sep = currentLang === 'tr' ? ',' : '.';
+    const rows = [['info_bmi_under', '< 18' + sep + '5'], ['info_bmi_normal', '18' + sep + '5 – 24' + sep + '9'],
+      ['info_bmi_over', '25 – 29' + sep + '9'], ['info_bmi_ob1', '30 – 34' + sep + '9'],
+      ['info_bmi_ob2', '35 – 39' + sep + '9'], ['info_bmi_ob3', '≥ 40']];
+    const showYou = infoPersonal() && Number.isFinite(state.bmi);
+    const yourKey = showYou ? infoBmiKey(state.bmi) : null;
+    return `<h3>${infoT('info_bmi_title')}</h3>
+      ${showYou ? `<div class="pinfo-you">${infoT('info_you')}: ${infoNum(state.bmi, 1)} kg/m²</div>` : ''}
+      <p>${infoT('info_bmi_intro')}</p>
+      <table class="stats-info-table">
+        <thead><tr><th>${infoT('info_bmi_cat')}</th><th>${infoT('info_bmi_range')}</th></tr></thead>
+        <tbody>${rows.map(r => `<tr class="${r[0] === yourKey ? 'is-you' : ''}"><td>${infoT(r[0])}</td><td>${r[1]}</td></tr>`).join('')}</tbody>
+      </table>
+      <h4>${infoT('info_bmi_limits_h')}</h4><ul>${infoT('info_bmi_limits')}</ul>
+      ${infoRefs(['who_bmi', 'temd'])}`;
+  }
+
+  function infoWaistHtml() {
+    const w = state.waist;
+    const showYou = infoPersonal() && Number.isFinite(w) && w > 0;
+    const g = state.gender === 'female' || state.gender === 'male' ? state.gender : null;
+    const cell = (c, sex) => {
+      const over = showYou && (!g || g === sex) && c.over(w, c[sex]);
+      return `<td class="${over ? 'is-over' : ''}">${c.op} ${c[sex]}</td>`;
+    };
+    return `<h3>${infoT('info_waist_title')}</h3>
+      ${showYou ? `<div class="pinfo-you">${infoT('info_you')}: ${w} cm</div>` : ''}
+      <p>${infoT('info_waist_intro')}</p>
+      <table class="stats-info-table">
+        <thead><tr><th>${infoT('info_waist_crit')}</th><th>${infoT('info_waist_women')} (cm)</th><th>${infoT('info_waist_men')} (cm)</th></tr></thead>
+        <tbody>${WAIST_CRITERIA.map(c => `<tr><td>${infoT(c.key)}</td>${cell(c, 'female')}${cell(c, 'male')}</tr>`).join('')}</tbody>
+      </table>
+      <p style="margin-top:1vh">${infoT('info_waist_table_note')}</p>
+      <h4>${infoT('info_waist_how_h')}</h4><ul>${infoT('info_waist_how')}</ul>
+      ${infoRefs(['temd', 'nhlbi', 'idf'])}`;
+  }
+
+  function infoGripHtml() {
+    const showYou = infoPersonal() && state.gripKg != null;
+    const ageLabel = (rows, i) => rows[i + 1] ? rows[i].fromAge + '–' + (rows[i + 1].fromAge - 1) : rows[i].fromAge + '+';
+    // Kişinin yaş/cinsiyet satırı vurgulanır (yaş ve cinsiyet bu soruya gelmeden sorulmuş olur)
+    const sex = state.gender === 'female' || state.gender === 'male' ? state.gender : null;
+    const group = (labelKey, gender) => {
+      const rows = GRIP_THRESHOLDS[gender];
+      const mineIdx = sex === gender && Number.isFinite(state.age) ? rows.filter(r => state.age >= r.fromAge).length - 1 : -1;
+      return `<tr><td class="grp" colspan="4">${infoT(labelKey)}</td></tr>` + rows.map((r, i) => `<tr class="${i === mineIdx ? 'is-you' : ''}">
+        <td>${ageLabel(rows, i)}</td><td class="is-low">&lt; ${r.low}</td><td>${r.low}–${r.good - 1}</td><td class="is-good">≥ ${r.good}</td></tr>`).join('');
+    };
+    return `<h3>${infoT('info_grip_title')}</h3>
+      ${showYou ? `<div class="pinfo-you">${infoT('info_you')}: ${state.gripKg} kg</div>` : ''}
+      <p>${infoT('info_grip_intro')}</p>
+      <h4>${infoT('info_grip_table_h')}</h4>
+      <table class="stats-info-table">
+        <thead><tr><th>${infoT('grip_info_age')}</th><th>${infoT('grip_info_low')}</th><th>${infoT('grip_info_mid')}</th><th>${infoT('grip_info_good')}</th></tr></thead>
+        <tbody>${group('grip_info_women', 'female')}${group('grip_info_men', 'male')}</tbody>
+      </table>
+      <h4>${infoT('info_grip_source_h')}</h4><ul>${infoT('info_grip_source')}</ul>
+      ${infoRefs(['ewgsop2', 'dodds'])}`;
+  }
+
+  const INFO_BUILDERS = { score: infoScoreHtml, bmi: infoBmiHtml, waist: infoWaistHtml, grip: infoGripHtml };
+
+  function openInfo(kind) {
+    if (!INFO_BUILDERS[kind]) return;
+    infoKind = kind;
+    const panel = document.getElementById('pinfo');
+    document.getElementById('pinfo-body').innerHTML = INFO_BUILDERS[kind]();
+    panel.querySelector('.stats-info-card').scrollTop = 0;
+    panel.classList.add('active');
+    panel.setAttribute('aria-hidden', 'false');
+  }
+
+  function closeInfo() {
+    infoKind = null;
+    const panel = document.getElementById('pinfo');
+    if (!panel) return;
+    panel.classList.remove('active');
+    panel.setAttribute('aria-hidden', 'true');
+  }
+
+  // Dil değişince açık kart yeni dilde yeniden çizilir
+  function refreshInfo() {
+    if (infoKind) document.getElementById('pinfo-body').innerHTML = INFO_BUILDERS[infoKind]();
+  }
+
+  document.addEventListener('keydown', (event) => {
+    if (infoKind && event.key === 'Escape') closeInfo();
+  });
+
   function goTo(id, recordHistory = true) {
+    closeInfo(); // ekran değişince (ör. 2 dk sonra başa dönüş) açık bilgi kartı kapanır
     const currentActive = document.querySelector('.scene.active');
     if (currentActive && recordHistory) {
       const currentId = currentActive.id.replace('scene-', '');
