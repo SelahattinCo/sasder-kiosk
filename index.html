@@ -3004,7 +3004,6 @@
     font-size: 1.3vh;
     line-height: 1;
   }
-  .q-info { margin-top: 1.4vh; }
 
   .score-note {
     display: flex;
@@ -3029,13 +3028,12 @@
   }
   .info-links .info-link { font-size: 1.2vh; padding: 0.7vh 1.3vh; }
   #scene-score.active .score-note { animation: fadeUp 0.8s 1.65s ease forwards; }
-  /* Bilgi butonlarına yer açmak için dikey kiosk'ta skor halkası biraz küçültüldü */
-  @media (orientation: portrait) {
-    .score-eyebrow { margin-bottom: 1vh; }
-    .score-display { width: 24.5vh; height: 24.5vh; margin-bottom: 1.5vh; }
-    .score-num-value { font-size: 8.8vh; }
-    .score-disclaimer { margin-bottom: 0.6vh; }
-  }
+  /* Bilgi butonlarına yer açmak için skor halkası küçültüldü. Ekran yine de dar gelirse
+     fitScoreScreen() halkayı (--score-ring) adım adım küçültür; hiçbir şey kesilmez. */
+  .score-eyebrow { margin-bottom: 1vh; }
+  .score-display { width: var(--score-ring, 24.5vh); height: var(--score-ring, 24.5vh); margin-bottom: 1.5vh; }
+  .score-num-value { font-size: calc(var(--score-ring, 24.5vh) * 0.36); }
+  .score-disclaimer { margin-bottom: 0.6vh; }
 </style>
 </head>
 <body>
@@ -3278,7 +3276,6 @@
       </div>
       <div class="q-num" data-i18n="q_waist_num">Soru 05</div>
       <h2 class="q-text"><span data-i18n="q_waist_text">Bel çevren</span><br><em data-i18n="q_waist_emphasis">kaç santimetre?</em></h2>
-      <button type="button" class="info-link q-info" onclick="openInfo('waist')"><span class="i">i</span><span data-i18n="info_btn_waist">Bel çevresi kriterleri</span></button>
     </div>
     <div class="stepper-wrap">
       <div class="stepper">
@@ -3433,7 +3430,6 @@
         <li data-i18n="q_grip_step3">İki kez dene, ekranda gördüğün yüksek değeri aşağıya gir.</li>
       </ol>
       <div class="grip-note" data-i18n="q_grip_note">Elinde ya da bileğinde ağrı varsa ölçüm yapma, “Ölçemedim”e dokun.</div>
-      <button type="button" class="info-link q-info" onclick="openInfo('grip')"><span class="i">i</span><span data-i18n="info_btn_grip">Kavrama gücü tablosu</span></button>
     </div>
     <div class="stepper-wrap">
       <div class="stepper">
@@ -4591,6 +4587,7 @@
     });
 
     refreshInfo();
+    if (document.getElementById('scene-score').classList.contains('active')) setTimeout(fitScoreScreen, 0);
 
     // Update all data-i18n-aria elements (aria-label translations)
     document.querySelectorAll('[data-i18n-aria]').forEach(el => {
@@ -5154,6 +5151,30 @@
     return template.replace('{bmi}', bmiValue);
   }
 
+  // Skor ekranı içeriği alana sığmazsa halkayı küçült (en az 16vh). Masaüstü önizlemede ve
+  // farklı kiosk çözünürlüklerinde başlık ya da Bilgilendirme kutusu kesilmesin diye.
+  function fitScoreScreen() {
+    const scene = document.getElementById('scene-score');
+    const body = scene && scene.querySelector('.score-body');
+    if (!body) return;
+    // scrollHeight açılış animasyonundaki kaydırmayı (transform) da sayar; bu yüzden
+    // içerik yüksekliği öğelerin kendi boyları ve boşluklarından hesaplanır.
+    const contentHeight = () => [...body.children].reduce((sum, el) => {
+      const cs = getComputedStyle(el);
+      if (cs.display === 'none') return sum;
+      return sum + el.offsetHeight + parseFloat(cs.marginTop) + parseFloat(cs.marginBottom);
+    }, 0);
+    let ring = 24.5;
+    scene.style.setProperty('--score-ring', ring + 'vh');
+    while (contentHeight() > body.clientHeight + 1 && ring > 16) {
+      ring -= 0.5;
+      scene.style.setProperty('--score-ring', ring + 'vh');
+    }
+  }
+  window.addEventListener('resize', () => {
+    if (document.getElementById('scene-score').classList.contains('active')) fitScoreScreen();
+  });
+
   function animateScore() {
     clearAllTimers();
     const num = document.getElementById('score-number');
@@ -5219,6 +5240,7 @@
       disclaimerContainer.style.display = 'block';
       disclaimerContainer.style.animation = '';
     }
+    fitScoreScreen();
   }
 
   // Yolculukta önerilecek iki alan: en düşük puanlı iki cevap.
