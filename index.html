@@ -1262,6 +1262,41 @@
 
   #scene-q-grip .stepper-wrap { padding-top: 3vh; }
 
+  /* ========== BEL ÇEVRESİ: NASIL ÖLÇÜLÜR ========== */
+  .waist-howto {
+    display: flex;
+    align-items: center;
+    gap: 2.2vh;
+    margin-top: 1.5vh;
+    max-width: 95%;
+  }
+  .waist-figure {
+    flex: 0 0 auto;
+    height: 17vh;
+    width: auto;
+    overflow: visible;
+  }
+  .waist-figure .body { fill: none; stroke: var(--ink-lighter); stroke-width: 1.6; stroke-linecap: round; }
+  .waist-figure .bone { fill: none; stroke: var(--ink-soft); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .waist-figure .tape { fill: var(--accent); opacity: 0.9; }
+  .waist-figure .tick { stroke: var(--cream-light); stroke-width: 0.8; }
+  .waist-figure .dim { fill: none; stroke: var(--accent); stroke-width: 1; stroke-dasharray: 2 2; }
+  .waist-figure .dim-end { stroke: var(--accent); stroke-width: 1.2; stroke-linecap: round; }
+  .waist-steps { margin: 0; max-width: none; flex: 1; gap: 0.9vh; }
+  .waist-steps li { display: block; position: relative; padding-left: 4vh; min-height: 2.6vh; font-size: 1.5vh; line-height: 1.35; }
+  .waist-steps li::before { position: absolute; left: 0; top: -0.1vh; }
+  .waist-steps strong { color: var(--ink); font-weight: 600; }
+  #scene-q-waist .grip-note { margin-top: 1.2vh; }
+  #scene-q-waist .stepper-wrap { padding-top: 2.5vh; }
+  @media (max-width: 768px) {
+    .waist-howto { gap: 1.4vh; max-width: 100%; margin-top: 1vh; }
+    .waist-figure { height: 12vh; }
+    .waist-steps { gap: 0.7vh; }
+    .waist-steps li { padding-left: 3.4vh; line-height: 1.3; }
+    #scene-q-waist .grip-note { margin-top: 0.8vh; }
+    #scene-q-waist .stepper-wrap { padding-top: 1vh; }
+  }
+
   .stepper-value.is-empty { color: var(--line); }
 
   /* ========== CALCULATING ========== */
@@ -3276,6 +3311,29 @@
       </div>
       <div class="q-num" data-i18n="q_waist_num">Soru 05</div>
       <h2 class="q-text"><span data-i18n="q_waist_text">Bel çevren</span><br><em data-i18n="q_waist_emphasis">kaç santimetre?</em></h2>
+      <div class="waist-howto">
+        <svg class="waist-figure" viewBox="0 0 104 130" aria-hidden="true">
+          <path class="body" d="M22 2 C24 30 31 48 29 66 C27 86 19 106 17 128"/>
+          <path class="body" d="M78 2 C76 30 69 48 71 66 C73 86 81 106 83 128"/>
+          <path class="bone" d="M31 50 Q41 45 50 31 Q59 45 69 50"/>
+          <path class="bone" d="M21 100 Q29 90 39 95"/>
+          <path class="bone" d="M79 100 Q71 90 61 95"/>
+          <rect class="tape" x="26" y="70.5" width="48" height="5.5" rx="1"/>
+          <line class="tick" x1="34" y1="70.5" x2="34" y2="73.5"/><line class="tick" x1="42" y1="70.5" x2="42" y2="73.5"/><line class="tick" x1="50" y1="70.5" x2="50" y2="74.5"/><line class="tick" x1="58" y1="70.5" x2="58" y2="73.5"/><line class="tick" x1="66" y1="70.5" x2="66" y2="73.5"/>
+          <path class="dim" d="M71 50 H96 M74 73 H96 M79 96 H96"/>
+          <line class="dim-end" x1="96" y1="50" x2="96" y2="96"/>
+          <line class="dim-end" x1="93" y1="50" x2="99" y2="50"/><line class="dim-end" x1="93" y1="73" x2="99" y2="73"/><line class="dim-end" x1="93" y1="96" x2="99" y2="96"/>
+          <line class="dim-end" x1="94" y1="60" x2="98" y2="60"/><line class="dim-end" x1="94" y1="62.5" x2="98" y2="62.5"/>
+          <line class="dim-end" x1="94" y1="83" x2="98" y2="83"/><line class="dim-end" x1="94" y1="85.5" x2="98" y2="85.5"/>
+        </svg>
+        <ol class="grip-steps waist-steps">
+          <li data-i18n-html="q_waist_step1">Ayakta dik dur; ayakların bitişik, kolların iki yanda serbest olsun.</li>
+          <li data-i18n-html="q_waist_step2"><strong>En alt kaburganın</strong> alt kenarını ve <strong>kalça kemiğinin üst sınırını</strong> elinle bul.</li>
+          <li data-i18n-html="q_waist_step3">Mezurayı ikisinin <strong>tam ortasından</strong>, yere paralel geçir; gevşek bırakma, sıkma.</li>
+          <li data-i18n-html="q_waist_step4">Normal nefes verdikten sonra ölç; karnını şişirme, içeri çekme.</li>
+        </ol>
+      </div>
+      <div class="grip-note" data-i18n="q_waist_note">Mümkünse doğrudan cilt ya da ince tek kat giysi üzerinden ölç. Bilmiyorsan “Bilmiyorum”a dokun.</div>
     </div>
     <div class="stepper-wrap">
       <div class="stepper">
@@ -3999,6 +4057,11 @@
       q_waist_text: 'Bel çevren',
       q_waist_emphasis: 'kaç santimetre?',
       waist_skip: 'Bilmiyorum',
+      q_waist_step1: 'Ayakta dik dur; ayakların bitişik, kolların iki yanda serbest olsun.',
+      q_waist_step2: '<strong>En alt kaburganın</strong> alt kenarını ve <strong>kalça kemiğinin üst sınırını</strong> elinle bul.',
+      q_waist_step3: 'Mezurayı ikisinin <strong>tam ortasından</strong>, yere paralel geçir; gevşek bırakma, sıkma.',
+      q_waist_step4: 'Normal nefes verdikten sonra ölç; karnını şişirme, içeri çekme.',
+      q_waist_note: 'Mümkünse doğrudan cilt ya da ince tek kat giysi üzerinden ölç. Bilmiyorsan “Bilmiyorum”a dokun.',
       // Q5 Water
       q_water_num: 'Soru 06',
       q_water_text: 'Gün içinde',
@@ -4138,7 +4201,7 @@
       info_waist_eu: 'Avrupa (IDF)',
       info_waist_table_note: 'Bu değerlerin üzerindeki bel çevresi, karın bölgesinde yağlanmayı (abdominal obezite) gösterir.',
       info_waist_how_h: 'Nasıl ölçülür?',
-      info_waist_how: '<li>Mezura, kalça kemiklerinin üst kenarı hizasından, yere paralel olarak geçirilir.</li><li>Mezura çok sıkılmaz; ölçüm sırasında derin nefes alınmaz.</li><li>BKİ 35 kg/m²’nin üzerindeyse bel çevresinin ek tanısal değeri yoktur.</li>',
+      info_waist_how: '<li>Ayakta, ayaklar bitişik ve kollar iki yanda serbest durulur.</li><li>Mezura, en alt kaburganın alt kenarı ile kalça kemiğinin üst sınırının tam ortasından, yere paralel geçirilir (DSÖ yöntemi). TEMD kılavuzu ölçümü kalça kemiklerinin üst kenarı hizasından tarif eder; iki yöntem arasında birkaç santimetre fark olabilir.</li><li>Mezura gevşek bırakılmaz ama sıkılmaz; normal nefes verdikten sonra, karın şişirilmeden ya da içeri çekilmeden ölçülür.</li><li>BKİ 35 kg/m²’nin üzerindeyse bel çevresinin ek tanısal değeri yoktur.</li>',
       info_grip_title: 'El kavrama gücü <em>değerleri</em>',
       info_grip_intro: 'El kavrama gücü, genel kas gücünün pratik bir göstergesidir. Düşük kavrama gücü, özellikle ileri yaşlarda kas kaybı (sarkopeni) için bir uyarı işaretidir.',
       info_grip_table_h: 'Kioskta kullanılan değerler (kg)',
@@ -4296,6 +4359,11 @@
       q_waist_text: 'Your waist',
       q_waist_emphasis: 'in centimeters?',
       waist_skip: 'I don\'t know',
+      q_waist_step1: 'Stand up straight, feet together, arms relaxed at your sides.',
+      q_waist_step2: 'Feel for the <strong>bottom of your lowest rib</strong> and the <strong>top of your hip bone</strong>.',
+      q_waist_step3: 'Wrap the tape <strong>midway between them</strong>, parallel to the floor: snug, not tight.',
+      q_waist_step4: 'Breathe out normally, then measure; don’t push your belly out or pull it in.',
+      q_waist_note: 'If you can, measure on bare skin or over one thin layer. Not sure? Tap “I don’t know”.',
       // Q5 Water
       q_water_num: 'Question 06',
       q_water_text: 'How much water',
@@ -4435,7 +4503,7 @@
       info_waist_eu: 'Europe (IDF)',
       info_waist_table_note: 'A waist circumference above these values indicates abdominal obesity.',
       info_waist_how_h: 'How to measure',
-      info_waist_how: '<li>Place the tape at the level of the top of the hip bones, parallel to the floor.</li><li>Do not pull the tape tight and do not take a deep breath while measuring.</li><li>If BMI is above 35 kg/m², waist circumference adds no diagnostic value.</li>',
+      info_waist_how: '<li>Stand upright with feet together and arms relaxed at your sides.</li><li>Place the tape midway between the bottom of the lowest rib and the top of the hip bone, parallel to the floor (WHO method). The TEMD guideline describes measuring at the top of the hip bones; the two methods can differ by a few centimetres.</li><li>The tape should be snug but not tight; measure after breathing out normally, without pushing the belly out or pulling it in.</li><li>If BMI is above 35 kg/m², waist circumference adds no diagnostic value.</li>',
       info_grip_title: 'Grip strength <em>values</em>',
       info_grip_intro: 'Grip strength is a practical indicator of overall muscle strength. Low grip strength, especially at older ages, is a warning sign of muscle loss (sarcopenia).',
       info_grip_table_h: 'Values used by the kiosk (kg)',
@@ -4639,7 +4707,8 @@
     dodds: 'Dodds RM, Syddall HE, Cooper R, et al. Grip strength across the life course: normative data from twelve British studies. PLoS One. 2014;9(12):e113637.',
     efsa: 'EFSA Panel on Dietetic Products, Nutrition and Allergies (NDA). Scientific opinion on dietary reference values for water. EFSA J. 2010;8(3):1459.',
     nsf: 'Hirshkowitz M, Whiton K, Albert SM, et al. National Sleep Foundation’s sleep time duration recommendations: methodology and results summary. Sleep Health. 2015;1(1):40–43.',
-    who_diet: 'World Health Organization. Healthy diet (fact sheet). Geneva: WHO; 2020.'
+    who_diet: 'World Health Organization. Healthy diet (fact sheet). Geneva: WHO; 2020.',
+    who_waist: 'World Health Organization. Waist circumference and waist–hip ratio: report of a WHO expert consultation, Geneva, 8–11 December 2008. Geneva: WHO; 2011.'
   };
   // Bel çevresi eşikleri (cm). TEMD 2024, Tablo 2; ABD: NHLBI 1998 (> işaretiyle); Avrupa: IDF 2006.
   const WAIST_CRITERIA = [
@@ -4736,7 +4805,7 @@
       </table>
       <p style="margin-top:1vh">${infoT('info_waist_table_note')}</p>
       <h4>${infoT('info_waist_how_h')}</h4><ul>${infoT('info_waist_how')}</ul>
-      ${infoRefs(['temd', 'nhlbi', 'idf'])}`;
+      ${infoRefs(['temd', 'nhlbi', 'idf', 'who_waist'])}`;
   }
 
   function infoGripHtml() {
